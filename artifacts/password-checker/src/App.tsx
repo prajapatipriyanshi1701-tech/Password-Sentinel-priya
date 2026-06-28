@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { PasswordChecker } from "@/components/PasswordChecker";
+import { PasswordGate, useGate } from "@/components/PasswordGate";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,12 @@ function Router() {
 }
 
 function App() {
+  const { unlocked, unlock } = useGate();
+
+  if (!unlocked) {
+    return <PasswordGate onUnlock={unlock} />;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
